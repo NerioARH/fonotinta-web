@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fonotinta · Tu voz, hecha tinta. Solo en tu PC.</title>
+  <meta name="description" content="Fonotinta transcribe clases, entrevistas y reuniones a documentos Word (.docx) y PDF con IA 100% local en tu propio procesador. Sin internet, sin suscripciones y protegido ante apagones.">
+  
+  <!-- Favicons oficiales de Fonotinta -->
+  <link rel="icon" type="image/svg+xml" href="brand/favicon-simplificado-azul.svg">
+  <link rel="icon" type="image/x-icon" href="brand/fonotinta.ico">
+  <link rel="apple-touch-icon" href="brand/icono-app-azul-marca-128.png">
+
+  <!-- Tipografía Oficial: Inter (Principal) y JetBrains Mono (Metadatos y tiempos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Iconos Vectoriales Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', '"Consolas"', 'monospace'],
+          },
+          colors: {
+            navy: '#0A0F1D',
+            brand: '#3440FF',
+            'brand-hover': '#2632E6',
+            ice: '#99B6FF',
+            local: '#10B981',
+            progress: '#FF8E00',
+            snow: '#F8FAFC',
+            surface: '#1E293B',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::selection {
+      background-color: #3440FF;
+      color: #F8FAFC;
+    }
+    .hero-radial-glow {
+      background: radial-gradient(circle at 75% 25%, rgba(153, 182, 255, 0.22), transparent 45%),
+                  radial-gradient(circle at 20% 80%, rgba(255, 142, 0, 0.12), transparent 35%),
+                  radial-gradient(circle at 50% 50%, rgba(52, 64, 255, 0.08), transparent 50%);
+    }
+    .card-hover-effect {
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-hover-effect:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -10px rgba(10, 15, 29, 0.08);
+    }
+    /* Animación de barras del reproductor de sonido */
+    @keyframes wavePulse {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+    .wave-bar:nth-child(1) { animation: wavePulse 1.1s infinite ease-in-out 0.1s; }
+    .wave-bar:nth-child(2) { animation: wavePulse 1.1s infinite ease-in-out 0.3s; }
+    .wave-bar:nth-child(3) { animation: wavePulse 1.1s infinite ease-in-out 0.2s; }
+    .wave-bar:nth-child(4) { animation: wavePulse 1.1s infinite ease-in-out 0.45s; }
+    .wave-bar:nth-child(5) { animation: wavePulse 1.1s infinite ease-in-out 0.35s; }
+    .wave-bar:nth-child(6) { animation: wavePulse 1.1s infinite ease-in-out 0.2s; }
+  </style>
+</head>
+<body class="bg-[#FBFBFC] text-navy font-sans antialiased selection:bg-brand selection:text-snow">
+
+  <!-- ENLACE DE ACCESIBILIDAD -->
+  <a href="#main-content" class="fixed left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-snow px-5 py-3 font-medium text-navy shadow-lg transition-transform focus:translate-y-0">
+    Saltar al contenido principal
+  </a>
+
+  <!-- NAVEGACIÓN SUPERIOR FIJA -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-navy/90 backdrop-blur-md px-5 text-snow md:px-8">
+    <div class="mx-auto flex h-20 w-full max-w-[1360px] items-center justify-between">
+      
+      <!-- Logotipo Oficial Fonotinta (Horizontal Fondo Oscuro) -->
+      <a href="#" class="flex items-center gap-3 transition hover:opacity-95" aria-label="Fonotinta Inicio">
+        <img src="brand/logo-horizontal-fondo-oscuro.svg" alt="Fonotinta" class="h-8 sm:h-9 w-auto">
+      </a>
+
+      <!-- Enlaces de navegación -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-snow/75">
+        <a href="#como-funciona" class="transition hover:text-snow">Cómo funciona</a>
+        <a href="#ventajas-local" class="transition hover:text-snow">Local vs Nube</a>
+        <a href="#grabaciones-largas" class="transition hover:text-snow">Grabaciones >1h</a>
+        <a href="#cola-lotes" class="transition hover:text-snow">Cola de vídeos</a>
+        <a href="#faq" class="transition hover:text-snow">Preguntas frecuentes</a>
+      </nav>
+
+      <!-- Botón de acción principal en el header -->
+      <div class="flex items-center gap-3">
+        <a href="downloads/Fonotinta_Windows_x64.zip" class="group inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg bg-brand px-5 text-sm font-medium text-snow shadow-sm transition hover:bg-brand-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+          <i data-lucide="download" class="h-4 w-4 transition-transform group-hover:translate-y-0.5"></i>
+          <span>Descargar gratis (.exe)</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="main-content">
+
+    <!-- SECCIÓN 0: HERO SECTION -->
+    <section class="relative overflow-hidden bg-navy text-snow">
+      <!-- Resplandor ambiental de fondo -->
+      <div class="absolute inset-0 opacity-60 hero-radial-glow pointer-events-none"></div>
+
+      <!-- Canvas de Ondas de Sonido de Partículas Ambientales Dinámicas (Casi invisibles con variación de color) -->
+      <canvas id="soundwave-particles" class="absolute inset-0 w-full h-full pointer-events-none z-[1]"></canvas>
+
+      <div class="relative z-10 mx-auto max-w-[1360px] px-5 pt-8 md:px-8 md:pt-14 pb-16 md:pb-24">
+        
+        <!-- Migas de pan (Breadcrumbs) -->
+        <nav aria-label="Migas de pan" class="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-snow/60">
+          <a class="transition hover:text-snow" href="#">Software de Escritorio</a>
+          <span aria-hidden="true" class="text-snow/30">/</span>
+          <a class="transition hover:text-snow" href="#">Windows 10 y 11</a>
+          <span aria-hidden="true" class="text-snow/30">/</span>
+          <span aria-current="page" class="text-snow/90 font-medium">Reconocimiento Local Sin Nube</span>
+        </nav>
+
+        <div class="lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14">
+          
+          <!-- Columna izquierda: Textos y CTAs -->
+          <div class="max-w-[780px]">
+            
+            <!-- Encabezado de sección limpio y editorial -->
+            <div class="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ice">
+              <span>Software de escritorio para Windows 10 y 11</span>
+              <span class="text-white/30">•</span>
+              <span>100% Local</span>
+            </div>
+
+            <h1 class="text-[38px] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-[52px] lg:text-[60px] text-snow">
+              Tu voz, hecha tinta.<br>
+              <span class="text-ice">Solo en tu PC.</span>
+            </h1>
+
+            <p class="mt-6 text-lg leading-relaxed text-snow/75 md:text-xl font-normal">
+              Pasa tus clases, entrevistas y reuniones a documentos Word (.docx) y PDF con inteligencia artificial local que se ejecuta <strong>en tu propio procesador</strong>. Sin subir tus grabaciones a internet, sin suscripciones mensuales y protegido ante apagones.
+            </p>
+
+            <!-- Botones de Acción -->
+            <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <a href="downloads/Fonotinta_Windows_x64.zip" class="group inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-brand px-7 py-3 text-base font-medium text-snow transition hover:bg-brand-hover shadow-md shadow-brand/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+                <i data-lucide="download" class="h-5 w-5 transition-transform group-hover:scale-105"></i>
+                <span>Descargar Fonotinta para Windows (.exe)</span>
+              </a>
+
+              <a href="#como-funciona" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/20 bg-surface/60 px-6 py-3 text-base font-medium text-snow transition hover:bg-surface hover:border-white/40">
+                <span>Ver cómo funciona</span>
+                <i data-lucide="arrow-down" class="h-4 w-4"></i>
+              </a>
+            </div>
+
+            <!-- Metadatos de compatibilidad con iconos SVG -->
+            <div class="mt-8 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-snow/70 font-normal">
+              <span class="flex items-center gap-2">
+                <i data-lucide="monitor" class="h-4 w-4 text-ice"></i> Compatible con Windows 10 y 11 (64 bits)
+              </span>
+              <span class="flex items-center gap-2">
+                <i data-lucide="cpu" class="h-4 w-4 text-ice"></i> Optimizado para CPU (Sin tarjeta gráfica)
+              </span>
+              <span class="flex items-center gap-2">
+                <i data-lucide="wifi-off" class="h-4 w-4 text-ice"></i> Funciona sin conexión a internet
+              </span>
+            </div>
+          </div>
+
+          <!-- MOCKUP WINDOWS 11 FLUENT CON LA MARCA FONOTINTA -->
+          <div class="mt-12 lg:mt-0">
+            <div class="relative mx-auto max-w-[560px] rounded-xl border border-white/15 bg-slate-900/95 shadow-2xl backdrop-blur-2xl overflow-hidden ring-1 ring-white/10">
+              
+              <!-- Marco de Ventana Auténtico Windows 11 Fluent -->
+              <div class="flex items-center justify-between border-b border-white/10 bg-slate-950/80 px-4 py-2.5 select-none">
+                <div class="flex items-center gap-2.5">
+                  <img src="brand/icono-app-azul-marca-32.png" alt="Fonotinta" class="h-4 w-4">
+                  <span class="text-xs font-semibold text-snow/90">Fonotinta</span>
+                </div>
+                <!-- Botones nativos Windows 11 (Minimizar, Maximizar, Cerrar) -->
+                <div class="flex items-center gap-1 text-snow/60">
+                  <div class="h-6 w-8 flex items-center justify-center rounded hover:bg-white/10 text-xs">─</div>
+                  <div class="h-6 w-8 flex items-center justify-center rounded hover:bg-white/10 text-xs">▢</div>
+                  <div class="h-6 w-8 flex items-center justify-center rounded hover:bg-red-500 hover:text-white text-xs">✕</div>
+                </div>
+              </div>
+
+              <!-- Interior del Mockup: Ficha Multimedia y Visualizador Fonotinta -->
+              <div class="p-5 space-y-4">
+                
+                <!-- Tarjeta del Archivo Multimedia en Proceso -->
+                <div class="rounded-lg border border-white/10 bg-white/[0.04] p-4">
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface border border-white/10 text-ice">
+                        <i data-lucide="video" class="h-5 w-5"></i>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                          <p class="text-sm font-semibold text-snow truncate max-w-[210px] sm:max-w-[260px]">Clase_Magistral_90min.mp4</p>
+                          <span class="rounded bg-brand/20 px-1.5 py-0.5 text-[10px] font-semibold text-ice border border-brand/30">MP4</span>
+                        </div>
+                        <p class="text-xs text-snow/60 mt-0.5">1 h 30 min • 420 MB • Pista de voz detectada</p>
+                      </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <span class="text-xs font-mono font-medium text-progress">74% procesado</span>
+                    </div>
+                  </div>
+
+                  <!-- Reproductor y Onda de Audio Interactiva -->
+                  <div class="mt-3.5 flex items-center gap-3 pt-3 border-t border-white/10">
+                    <button class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-snow hover:bg-brand-hover transition">
+                      <i data-lucide="play" class="h-3.5 w-3.5 ml-0.5"></i>
+                    </button>
+                    <!-- Barras de onda de sonido animadas -->
+                    <div class="flex items-center gap-1 h-6 flex-1 px-1">
+                      <span class="wave-bar w-1 rounded-full bg-brand"></span>
+                      <span class="wave-bar w-1 rounded-full bg-brand"></span>
+                      <span class="wave-bar w-1 rounded-full bg-ice"></span>
+                      <span class="wave-bar w-1 rounded-full bg-ice"></span>
+                      <span class="wave-bar w-1 rounded-full bg-ice/60"></span>
+                      <span class="wave-bar w-1 rounded-full bg-ice/60"></span>
+                      <span class="wave-bar w-1 rounded-full bg-white/30"></span>
+                      <span class="wave-bar w-1 rounded-full bg-white/30"></span>
+                      <span class="wave-bar w-1 rounded-full bg-white/20"></span>
+                      <span class="wave-bar w-1 rounded-full bg-white/20"></span>
+                      <span class="wave-bar w-1 rounded-full bg-white/20"></span>
+                      <span class="wave-bar w-1 rounded-full bg-white/20"></span>
+                    </div>
+                    <span class="text-xs font-mono font-medium tabular-nums text-ice">01:05:12 / 01:30:00</span>
+                  </div>
+
+                  <!-- Barra de progreso Fonotinta (Pista surface #1E293B, relleno progress #FF8E00, altura 8px) -->
+                  <div class="mt-3">
+                    <div class="flex justify-between text-xs font-normal text-snow/60 mb-1.5">
+                      <span>1 h 06 min procesados</span>
+                      <span>Tramo 14 de 18</span>
+                    </div>
+                    <div class="h-2 w-full overflow-hidden rounded-full bg-surface">
+                      <div class="h-full bg-progress transition-all duration-500" style="width: 74%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Visor de Transcripción Fonotinta (Marcas de tiempo en ice sobre fondo oscuro) -->
+                <div class="rounded-lg border border-white/10 bg-slate-950/70 p-4 text-xs leading-relaxed text-snow/90 space-y-3 max-h-[160px] overflow-hidden">
+                  <div>
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="font-mono text-xs font-medium text-ice">
+                        [01:05:12 – 01:05:40]
+                      </span>
+                      <span class="text-[11px] font-medium text-snow/60">Ponente</span>
+                    </div>
+                    <p class="text-snow/85 text-[12.5px] leading-relaxed">
+                      Como pudimos observar en los resultados del trimestre, la productividad creció un 14% sin comprometer los estándares de calidad de la investigación...
+                    </p>
+                  </div>
+                  <div class="pt-2 border-t border-white/10">
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="font-mono text-xs font-medium text-ice">
+                        [01:05:41 – 01:06:05]
+                      </span>
+                      <span class="text-[11px] font-medium text-snow/60">Ponente</span>
+                    </div>
+                    <p class="text-snow/85 text-[12.5px] leading-relaxed">
+                      Es fundamental que los equipos conserven este ritmo durante la siguiente fase de desarrollo.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Barra de Acciones del Mockup -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-xs">
+                  <button id="hero-demo-copy-btn" onclick="demoCopyText(this)" class="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 font-medium text-snow transition hover:bg-brand-hover shadow-sm">
+                    <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+                    <span>Copiar todo el texto</span>
+                  </button>
+
+                  <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 rounded-lg bg-surface border border-white/10 px-3 py-2 font-medium text-snow/90">
+                      <i data-lucide="file-text" class="h-3.5 w-3.5 text-snow/70"></i> Word (.docx)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 rounded-lg bg-surface border border-white/10 px-3 py-2 font-medium text-snow/90">
+                      <i data-lucide="file-down" class="h-3.5 w-3.5 text-snow/70"></i> PDF (.pdf)
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: COMPARACIÓN (FONOTINTA LOCAL VS SERVICIOS EN LA NUBE) -->
+    <section id="ventajas-local" aria-labelledby="comparison-heading" class="px-5 pt-14 md:px-8 md:pt-20">
+      <div class="mx-auto max-w-[1020px]">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="h-2 w-2 rounded-full bg-brand"></span>
+          <h2 id="comparison-heading" class="text-xs font-semibold uppercase tracking-wider text-navy/60">
+            Tu Computadora vs Servicios Online
+          </h2>
+        </div>
+        <p class="text-2xl md:text-3xl font-semibold tracking-tight text-navy">
+          ¿Por qué usar Fonotinta en tu PC en lugar de subir tus archivos a la web?
+        </p>
+
+        <!-- Dos Tarjetas de Comparativa -->
+        <div class="mt-8 grid gap-6 sm:grid-cols-2">
+          
+          <!-- Tarjeta 1: Fonotinta Local -->
+          <div class="rounded-xl border-2 border-brand/50 bg-white p-7 shadow-lg relative">
+            <div class="absolute -top-3.5 right-6 rounded-full bg-brand px-3.5 py-1 text-xs font-semibold text-snow tracking-wide">
+              RECOMENDADO
+            </div>
+            <div class="flex items-center gap-3">
+              <img src="brand/icono-app-azul-marca-48.png" alt="Fonotinta" class="h-10 w-10 rounded-lg">
+              <div>
+                <h3 class="text-xl font-semibold tracking-tight text-navy">Fonotinta para Windows</h3>
+                <p class="text-xs text-navy/55">100% Local • Ilimitado • Sin suscripciones</p>
+              </div>
+            </div>
+
+            <ul class="mt-6 space-y-3.5 text-sm">
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-local"></i>
+                <span class="text-navy/80"><strong>Gratis sin límite de minutos:</strong> Transcribe 10 minutos o 100 horas al mes sin coste alguno.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-local"></i>
+                <span class="text-navy/80"><strong>Privacidad total:</strong> Tus audios y vídeos nunca salen de tu PC. Cero servidores ajenos.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-local"></i>
+                <span class="text-navy/80"><strong>Protección contra apagones:</strong> Guarda tramo por tramo y reanuda sin perder avance ni duplicar palabras.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-local"></i>
+                <span class="text-navy/80"><strong>Cola de procesamiento por lotes:</strong> Pega múltiples vídeos y los transcribe uno tras otro de forma desatendida.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="check" class="mt-0.5 h-4 w-4 shrink-0 text-local"></i>
+                <span class="text-navy/80"><strong>Exportación Word y PDF ilimitada:</strong> Con marcas de tiempo, acentos y sin requerir Microsoft Word instalado.</span>
+              </li>
+            </ul>
+
+            <div class="mt-8 pt-5 border-t border-gray-100">
+              <a href="downloads/Fonotinta_Windows_x64.zip" class="flex w-full items-center justify-center gap-2 rounded-lg bg-brand py-3 font-medium text-snow transition hover:bg-brand-hover shadow-sm">
+                <i data-lucide="download" class="h-4 w-4"></i>
+                <span>Descargar Fonotinta (.exe)</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Tarjeta 2: Servicios en la Nube típicos -->
+          <div class="rounded-xl border border-navy/10 bg-white p-7 text-navy/70">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-gray-500">
+                <i data-lucide="cloud" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold tracking-tight text-navy">Servicios Online Típicos</h3>
+                <p class="text-xs text-navy/55">Klang, Otter, TranscribeMe, etc.</p>
+              </div>
+            </div>
+
+            <ul class="mt-6 space-y-3.5 text-sm">
+              <li class="flex items-start gap-3">
+                <i data-lucide="x" class="mt-0.5 h-4 w-4 shrink-0 text-rose-500"></i>
+                <span><strong>Límites estrictos de minutos gratis:</strong> Solo permiten 30 a 60 minutos al mes antes de exigir suscripciones caras ($15 - $30/mes).</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="x" class="mt-0.5 h-4 w-4 shrink-0 text-rose-500"></i>
+                <span><strong>Archivos subidos a servidores de terceros:</strong> Riesgo de privacidad con entrevistas confidenciales, tesis o grabaciones médicas.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="x" class="mt-0.5 h-4 w-4 shrink-0 text-rose-500"></i>
+                <span><strong>Dependencia de internet:</strong> Si se cae la conexión o es lenta, la subida de vídeos de varios gigabytes falla y se reinicia.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="x" class="mt-0.5 h-4 w-4 shrink-0 text-rose-500"></i>
+                <span><strong>Exportación bloqueada tras muro de pago:</strong> Muchos cobran extra para exportar a Word o PDF con marcas de tiempo.</span>
+              </li>
+            </ul>
+
+            <div class="mt-8 pt-5 border-t border-gray-100 flex items-center justify-center">
+              <span class="text-xs text-gray-400 font-medium">Requiere registro y tarjeta de crédito</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: ÍNDICE DE CONTENIDOS INTERACTIVO -->
+    <nav aria-labelledby="guide-contents-heading" class="px-5 pt-12 md:px-8 md:pt-16">
+      <div class="mx-auto max-w-[840px] rounded-2xl border border-navy/10 bg-white/90 backdrop-blur-sm p-6 sm:p-8 shadow-sm">
+        
+        <div class="flex items-center justify-between pb-4 border-b border-navy/8">
+          <div class="flex items-center gap-2.5">
+            <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-brand/10 text-brand">
+              <i data-lucide="compass" class="h-4 w-4"></i>
+            </div>
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-navy/70" id="guide-contents-heading">
+              En esta guía completa
+            </h2>
+          </div>
+          <span class="text-xs font-medium text-navy/45 hidden sm:inline-block">6 apartados con instrucciones y ejemplos</span>
+        </div>
+
+        <ol class="mt-4 grid gap-3 sm:grid-cols-2 text-sm">
+          <li>
+            <a class="group flex items-center justify-between gap-3 p-3.5 rounded-xl border border-navy/8 bg-slate-50/70 hover:bg-white hover:border-brand/40 hover:shadow-sm transition-all duration-200" href="#como-funciona">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand/10 font-mono font-bold text-xs text-brand group-hover:bg-brand group-hover:text-white transition-colors">01</span>
+                <span class="truncate font-semibold text-navy group-hover:text-brand transition-colors">Cómo transcribir paso a paso</span>
+              </div>
+              <i data-lucide="arrow-right" class="h-4 w-4 shrink-0 text-navy/30 group-hover:text-brand group-hover:translate-x-1 transition-all"></i>
+            </a>
+          </li>
+          <li>
+            <a class="group flex items-center justify-between gap-3 p-3.5 rounded-xl border border-navy/8 bg-slate-50/70 hover:bg-white hover:border-brand/40 hover:shadow-sm transition-all duration-200" href="#grabaciones-largas">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand/10 font-mono font-bold text-xs text-brand group-hover:bg-brand group-hover:text-white transition-colors">02</span>
+                <span class="truncate font-semibold text-navy group-hover:text-brand transition-colors">Grabaciones largas (>1h) y apagones</span>
+              </div>
+              <i data-lucide="arrow-right" class="h-4 w-4 shrink-0 text-navy/30 group-hover:text-brand group-hover:translate-x-1 transition-all"></i>
+            </a>
+          </li>
+          <li>
+            <a class="group flex items-center justify-between gap-3 p-3.5 rounded-xl border border-navy/8 bg-slate-50/70 hover:bg-white hover:border-brand/40 hover:shadow-sm transition-all duration-200" href="#cola-lotes">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand/10 font-mono font-bold text-xs text-brand group-hover:bg-brand group-hover:text-white transition-colors">03</span>
+                <span class="truncate font-semibold text-navy group-hover:text-brand transition-colors">Cola por lotes: varios vídeos</span>
+              </div>
+              <i data-lucide="arrow-right" class="h-4 w-4 shrink-0 text-navy/30 group-hover:text-brand group-hover:translate-x-1 transition-all"></i>
+            </a>
+          </li>
+          <li>
+            <a class="group flex items-center justify-between gap-3 p-3.5 rounded-xl border border-navy/8 bg-slate-50/70 hover:bg-white hover:border-brand/40 hover:shadow-sm transition-all duration-200" href="#copiar-exportar">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand/10 font-mono font-bold text-xs text-brand group-hover:bg-brand group-hover:text-white transition-colors">04</span>
+                <span class="truncate font-semibold text-navy group-hover:text-brand transition-colors">Copiar y exportar a Word o PDF</span>
+              </div>
+              <i data-lucide="arrow-right" class="h-4 w-4 shrink-0 text-navy/30 group-hover:text-brand group-hover:translate-x-1 transition-all"></i>
+            </a>
+          </li>
+          <li>
+            <a class="group flex items-center justify-between gap-3 p-3.5 rounded-xl border border-navy/8 bg-slate-50/70 hover:bg-white hover:border-brand/40 hover:shadow-sm transition-all duration-200" href="#formatos-compatibles">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand/10 font-mono font-bold text-xs text-brand group-hover:bg-brand group-hover:text-white transition-colors">05</span>
+                <span class="truncate font-semibold text-navy group-hover:text-brand transition-colors">Formatos admitidos y aviso de audio</span>
+              </div>
+              <i data-lucide="arrow-right" class="h-4 w-4 shrink-0 text-navy/30 group-hover:text-brand group-hover:translate-x-1 transition-all"></i>
+            </a>
+          </li>
+          <li>
+            <a class="group flex items-center justify-between gap-3 p-3.5 rounded-xl border border-navy/8 bg-slate-50/70 hover:bg-white hover:border-brand/40 hover:shadow-sm transition-all duration-200" href="#faq">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand/10 font-mono font-bold text-xs text-brand group-hover:bg-brand group-hover:text-white transition-colors">06</span>
+                <span class="truncate font-semibold text-navy group-hover:text-brand transition-colors">Preguntas frecuentes</span>
+              </div>
+              <i data-lucide="arrow-right" class="h-4 w-4 shrink-0 text-navy/30 group-hover:text-brand group-hover:translate-x-1 transition-all"></i>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- SECCIÓN 3: CONTENIDO DETALLADO Y GUÍAS -->
+    <div class="px-5 py-14 md:px-8 md:py-20">
+      <div class="mx-auto max-w-[840px] space-y-16">
+
+        <!-- 01. CÓMO TRANSCRIBIR PASO A PASO -->
+        <section id="como-funciona" class="scroll-mt-24">
+          <div class="flex items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wider text-brand">
+            <span>01</span> • <span>Guía de inicio rápido</span>
+          </div>
+          <h2 class="text-3xl font-semibold tracking-tight text-navy md:text-4xl">
+            Cómo transcribir con Fonotinta, paso a paso
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-navy/70">
+            Fonotinta está diseñado para que cualquier persona pueda usarlo con doble clic sobre el ejecutable, sin conocimientos técnicos ni configuraciones complejas:
+          </p>
+
+          <div class="mt-6 space-y-4">
+            
+            <div class="flex gap-4 rounded-xl border border-navy/10 bg-white p-5 card-hover-effect">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 font-semibold text-sm text-brand">1</div>
+              <div>
+                <h3 class="text-lg font-semibold text-navy">Abre el programa y arrastra tu archivo</h3>
+                <p class="mt-1 text-sm text-navy/70 leading-relaxed">
+                  Haz doble clic en <code>Fonotinta.exe</code>. Arrastra tu audio o vídeo a la ventana o pulsa «Seleccionar archivo». Admite MP3, WAV, M4A, MP4, MOV, FLAC, MKV y más. Si el vídeo no tiene sonido, te avisa en español.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 rounded-xl border border-navy/10 bg-white p-5 card-hover-effect">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 font-semibold text-sm text-brand">2</div>
+              <div>
+                <h3 class="text-lg font-semibold text-navy">Elige el modo de calidad</h3>
+                <p class="mt-1 text-sm text-navy/70 leading-relaxed">
+                  «Español» viene seleccionado por defecto. Puedes elegir <strong>Rápido (Base)</strong> para procesar a gran velocidad reuniones con sonido claro, o <strong>Mayor precisión (Small)</strong> para nombres propios, términos técnicos o audios con distancia al micrófono.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 rounded-xl border border-navy/10 bg-white p-5 card-hover-effect">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 font-semibold text-sm text-brand">3</div>
+              <div>
+                <h3 class="text-lg font-semibold text-navy">Pulsa «Transcribir» y observa el avance real</h3>
+                <p class="mt-1 text-sm text-navy/70 leading-relaxed">
+                  Verás en pantalla cuántos minutos se han procesado exactamente (por ejemplo, <em>«42 min de 1 h 35 min»</em>). La ventana se mantiene interactiva y puedes leer el texto en tiempo real.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 rounded-xl border border-navy/10 bg-white p-5 card-hover-effect">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 font-semibold text-sm text-brand">4</div>
+              <div>
+                <h3 class="text-lg font-semibold text-navy">Copia con 1 clic o exporta a Word y PDF</h3>
+                <p class="mt-1 text-sm text-navy/70 leading-relaxed">
+                  Revisa y corrige el texto en el editor. Elige si quieres incluir marcas de tiempo o texto continuo, pulsa «Copiar todo el texto» o guarda en Word (.docx) y PDF (.pdf).
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 02. GRABACIONES LARGAS Y APAGONES -->
+        <section id="grabaciones-largas" class="scroll-mt-24">
+          <div class="flex items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wider text-brand">
+            <span>02</span> • <span>Fiabilidad para clases y reuniones</span>
+          </div>
+          <h2 class="text-3xl font-semibold tracking-tight text-navy md:text-4xl">
+            Grabaciones de más de 1 hora y recuperación ante cortes de luz
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-navy/70">
+            La mayoría de las herramientas gratuitas imponen límites artificiales de 15 o 30 minutos o saturan la memoria RAM hasta que la computadora se bloquea. Fonotinta fue diseñado con una arquitectura específica para grabaciones extensas:
+          </p>
+
+          <div class="mt-6 grid gap-5 sm:grid-cols-2">
+            
+            <div class="rounded-xl border border-navy/10 bg-white p-6 card-hover-effect">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-50 text-progress mb-4">
+                <i data-lucide="zap" class="h-5 w-5"></i>
+              </div>
+              <h3 class="text-base font-semibold text-navy">Guardado tramo por tramo</h3>
+              <p class="mt-2 text-sm text-navy/70 leading-relaxed">
+                Cada 5 minutos de audio procesados se guardan inmediatamente en disco. Si se va la luz o cierras el programa, al volver a abrirlo te ofrece «Continuar transcripción» desde el último tramo completado.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-navy/10 bg-white p-6 card-hover-effect">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-brand mb-4">
+                <i data-lucide="scissors" class="h-5 w-5"></i>
+              </div>
+              <h3 class="text-base font-semibold text-navy">Corte en pausas de silencio</h3>
+              <p class="mt-2 text-sm text-navy/70 leading-relaxed">
+                El motor analiza la energía del audio y divide los tramos durante silencios naturales entre frases. Así se evita cortar palabras a la mitad o duplicar frases al unir los tramos.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-navy/10 bg-white p-6 card-hover-effect">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-local mb-4">
+                <i data-lucide="cpu" class="h-5 w-5"></i>
+              </div>
+              <h3 class="text-base font-semibold text-navy">Streaming de audio ligero</h3>
+              <p class="mt-2 text-sm text-navy/70 leading-relaxed">
+                Nunca carga todo el vídeo de 2 o 3 horas en memoria RAM. Utiliza streaming continuo por FFmpeg, consumiendo únicamente unos 19 MB por tramo sin ralentizar tu PC.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-navy/10 bg-white p-6 card-hover-effect">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-50 text-purple-600 mb-4">
+                <i data-lucide="volume-x" class="h-5 w-5"></i>
+              </div>
+              <h3 class="text-base font-semibold text-navy">Filtro de voz anti-alucinación</h3>
+              <p class="mt-2 text-sm text-navy/70 leading-relaxed">
+                Incorpora Silero VAD (Voice Activity Detection). No inventa texto ni repite bucles en los momentos de silencio o cuando hay pausas largas en el salón de clase.
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 03. COLA POR LOTES (MULTIPLE VIDEOS) -->
+        <section id="cola-lotes" class="scroll-mt-24">
+          <div class="flex items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wider text-brand">
+            <span>03</span> • <span>Procesamiento automático</span>
+          </div>
+          <h2 class="text-3xl font-semibold tracking-tight text-navy md:text-4xl">
+            Cola por lotes: Pega varios vídeos y déjalos transcribir
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-navy/70">
+            ¿Tienes varias clases grabadas de la semana o múltiples entrevistas para tu tesis? Ya no necesitas esperar frente a la computadora para cargar el siguiente archivo:
+          </p>
+
+          <div class="mt-6 rounded-xl border border-navy/10 bg-white p-6 sm:p-8">
+            <div class="space-y-4 text-sm leading-relaxed text-navy/80 mb-8">
+              <p>
+                • <strong>Arrastra múltiples archivos:</strong> Puedes soltar varios audios o vídeos a la vez en la ventana o seleccionarlos todos juntos con <kbd class="px-2 py-0.5 rounded bg-gray-100 border text-xs font-semibold">Ctrl</kbd> o <kbd class="px-2 py-0.5 rounded bg-gray-100 border text-xs font-semibold">Shift</kbd>.
+              </p>
+              <p>
+                • <strong>Procesamiento secuencial desatendido:</strong> Al pulsar «Transcribir cola», el programa procesa uno tras otro en orden. Cuando uno termina, salta automáticamente al siguiente.
+              </p>
+              <p>
+                • <strong>Acciones independientes por vídeo:</strong> Conforme cada vídeo se completa, su fila en la lista activa sus propios botones: <strong>Copiar texto</strong>, <strong>Word</strong>, <strong>PDF</strong> y <strong>Ver en editor</strong>.
+              </p>
+            </div>
+
+            <!-- Mockup Auténtico de Ventana de Escritorio para la Cola de Fonotinta -->
+            <div class="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden ring-1 ring-slate-900/5">
+              
+              <!-- Barra de Título Windows 11 -->
+              <div class="flex items-center justify-between border-b border-slate-200 bg-slate-100/70 px-4 py-2.5 select-none">
+                <div class="flex items-center gap-2">
+                  <img src="brand/icono-app-azul-marca-32.png" alt="" class="h-4 w-4">
+                  <span class="text-xs font-semibold text-slate-800">Fonotinta — Cola de transcripción por lotes</span>
+                </div>
+                <div class="flex items-center text-slate-400 text-xs">
+                  <span class="h-5 w-8 flex items-center justify-center hover:bg-slate-200 transition">─</span>
+                  <span class="h-5 w-8 flex items-center justify-center hover:bg-slate-200 transition">▢</span>
+                  <span class="h-5 w-8 flex items-center justify-center hover:bg-red-600 hover:text-white transition">✕</span>
+                </div>
+              </div>
+
+              <!-- Barra de Herramientas de la Aplicación -->
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/60 px-4 py-2.5 text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 rounded-md bg-brand px-3 py-1.5 font-medium text-snow shadow-xs">
+                    <i data-lucide="play" class="h-3.5 w-3.5"></i> Transcribir cola (3)
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 rounded-md bg-white border border-slate-200 px-3 py-1.5 font-medium text-slate-700">
+                    <i data-lucide="plus" class="h-3.5 w-3.5"></i> Agregar archivo(s)
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 rounded-md bg-white border border-slate-200 px-2.5 py-1.5 font-medium text-slate-600">
+                    <i data-lucide="trash-2" class="h-3.5 w-3.5"></i> Limpiar
+                  </span>
+                </div>
+                <span class="text-xs text-slate-500 font-medium">1 de 3 completados</span>
+              </div>
+
+              <!-- Tabla de Archivos (Estilo DataGrid Windows 11) -->
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-200 bg-slate-100/50 text-slate-600 font-semibold uppercase tracking-wider text-[11px]">
+                      <th class="py-2.5 px-4">Archivo</th>
+                      <th class="py-2.5 px-4">Duración</th>
+                      <th class="py-2.5 px-4">Estado</th>
+                      <th class="py-2.5 px-4 text-right">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-slate-800">
+                    
+                    <!-- Fila 1: Listo -->
+                    <tr class="hover:bg-slate-50/80 transition">
+                      <td class="py-3 px-4 font-medium text-slate-900">
+                        <div class="flex items-center gap-2.5">
+                          <i data-lucide="file-audio" class="h-4 w-4 text-slate-400 shrink-0"></i>
+                          <span class="truncate max-w-[200px] sm:max-w-none">Entrevista_Tesis_01.m4a</span>
+                        </div>
+                      </td>
+                      <td class="py-3 px-4 text-slate-500 font-mono text-[11px]">45 min · 38 MB</td>
+                      <td class="py-3 px-4">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+                          <i data-lucide="check" class="h-3.5 w-3.5 text-emerald-600"></i> Listo
+                        </span>
+                      </td>
+                      <td class="py-3 px-4 text-right">
+                        <div class="inline-flex items-center gap-1.5 justify-end">
+                          <button onclick="alert('Texto copiado al portapapeles')" class="inline-flex items-center gap-1 rounded bg-white border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 transition shadow-2xs">
+                            <i data-lucide="copy" class="h-3 w-3 text-slate-400"></i> Copiar
+                          </button>
+                          <button class="inline-flex items-center gap-1 rounded bg-white border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 transition shadow-2xs">
+                            <i data-lucide="file-text" class="h-3 w-3 text-slate-400"></i> Word
+                          </button>
+                          <button class="inline-flex items-center gap-1 rounded bg-white border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 transition shadow-2xs">
+                            <i data-lucide="file-down" class="h-3 w-3 text-slate-400"></i> PDF
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- Fila 2: En Proceso -->
+                    <tr class="bg-blue-50/20 hover:bg-blue-50/40 transition">
+                      <td class="py-3 px-4 font-medium text-slate-900">
+                        <div class="flex items-center gap-2.5">
+                          <i data-lucide="file-video" class="h-4 w-4 text-brand shrink-0"></i>
+                          <span class="truncate max-w-[200px] sm:max-w-none">Clase_Magistral_Fisica.mp4</span>
+                        </div>
+                      </td>
+                      <td class="py-3 px-4 text-slate-500 font-mono text-[11px]">1 h 35 min · 420 MB</td>
+                      <td class="py-3 px-4">
+                        <div class="w-48 space-y-1">
+                          <div class="flex justify-between text-[11px] font-medium text-slate-700">
+                            <span>Procesando... 62%</span>
+                            <span class="text-slate-400 font-normal">Tramo 12/19</span>
+                          </div>
+                          <div class="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-progress" style="width: 62%"></div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3 px-4 text-right">
+                        <span class="text-xs text-slate-500 font-medium">En proceso...</span>
+                      </td>
+                    </tr>
+
+                    <!-- Fila 3: En Espera -->
+                    <tr class="hover:bg-slate-50/80 transition text-slate-500">
+                      <td class="py-3 px-4 font-normal">
+                        <div class="flex items-center gap-2.5">
+                          <i data-lucide="file-audio" class="h-4 w-4 text-slate-300 shrink-0"></i>
+                          <span class="truncate max-w-[200px] sm:max-w-none text-slate-700">Reunion_Semanal.mp3</span>
+                        </div>
+                      </td>
+                      <td class="py-3 px-4 text-slate-400 font-mono text-[11px]">58 min · 52 MB</td>
+                      <td class="py-3 px-4">
+                        <span class="text-xs text-slate-500 font-medium">En espera</span>
+                      </td>
+                      <td class="py-3 px-4 text-right">
+                        <span class="text-xs text-slate-400 font-medium">Siguiente en lista</span>
+                      </td>
+                    </tr>
+
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Barra de Estado Inferior -->
+              <div class="border-t border-slate-200 bg-slate-50 px-4 py-2 text-[11px] text-slate-500 flex justify-between items-center">
+                <span>Modo: Mayor precisión (Small) · Idioma: Español</span>
+                <span class="font-medium text-slate-600">Reanudar ante fallos: Activo</span>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- 04. COPIAR Y EXPORTAR -->
+        <section id="copiar-exportar" class="scroll-mt-24">
+          <div class="flex items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wider text-brand">
+            <span>04</span> • <span>Edición y Documentos</span>
+          </div>
+          <h2 class="text-3xl font-semibold tracking-tight text-navy md:text-4xl">
+            Copia directa y exportación a Word (.docx) y PDF (.pdf)
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-navy/70">
+            Una vez finalizada la transcripción, tú tienes el control total del texto antes y después de guardarlo:
+          </p>
+
+          <div class="mt-6 space-y-4 text-sm leading-relaxed text-navy/80">
+            <div class="rounded-xl border border-navy/10 bg-white p-6 card-hover-effect">
+              <h3 class="text-base font-semibold text-navy flex items-center gap-2.5">
+                <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-local">
+                  <i data-lucide="copy" class="h-4 w-4"></i>
+                </div>
+                Botón «Copiar todo el texto»
+              </h3>
+              <p class="mt-2 text-navy/70">
+                Pega la transcripción en WhatsApp, en tu procesador de textos o en tu herramienta de notas con un solo clic. El botón te confirma en pantalla que el texto ya está en el portapapeles listo para pegarse (<kbd class="px-2 py-0.5 rounded bg-gray-100 border text-xs font-semibold">Ctrl + V</kbd>).
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-navy/10 bg-white p-6 card-hover-effect">
+              <h3 class="text-base font-semibold text-navy flex items-center gap-2.5">
+                <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-50 text-brand">
+                  <i data-lucide="file-text" class="h-4 w-4"></i>
+                </div>
+                Documento Word (.docx) Editable
+              </h3>
+              <p class="mt-2 text-navy/70">
+                Genera un archivo <code>.docx</code> con formato limpio, título, metadatos y tus correcciones respetadas. Funciona de manera autónoma sin necesidad de que tengas Microsoft Office instalado en el equipo.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-navy/10 bg-white p-6 card-hover-effect">
+              <h3 class="text-base font-semibold text-navy flex items-center gap-2.5">
+                <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-orange-50 text-progress">
+                  <i data-lucide="file-down" class="h-4 w-4"></i>
+                </div>
+                Documento PDF (.pdf) con Texto Seleccionable
+              </h3>
+              <p class="mt-2 text-navy/70">
+                Crea un PDF formal con encabezado, numeración de páginas («Página X de Y»), soporte completo para acentos y caracteres especiales en español, listo para imprimir o compartir.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-navy/10 bg-white p-6 card-hover-effect">
+              <h3 class="text-base font-semibold text-navy flex items-center gap-2.5">
+                <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
+                  <i data-lucide="folder-open" class="h-4 w-4"></i>
+                </div>
+                Botón «Abrir carpeta» tras guardar
+              </h3>
+              <p class="mt-2 text-navy/70">
+                Al terminar de exportar tus documentos, un botón directo te abre el Explorador de Windows resaltando el archivo guardado para que no tengas que buscarlo entre tus carpetas.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05. FORMATOS COMPATIBLES -->
+        <section id="formatos-compatibles" class="scroll-mt-24">
+          <div class="flex items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wider text-brand">
+            <span>05</span> • <span>Compatibilidad Multimedia</span>
+          </div>
+          <h2 class="text-3xl font-semibold tracking-tight text-navy md:text-4xl">
+            Formatos de audio y vídeo admitidos
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-navy/70">
+            Fonotinta incorpora una versión integrada y ligera de FFmpeg para leer prácticamente cualquier formato multimedia sin requerir códecs externos:
+          </p>
+
+          <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="rounded-lg border border-navy/10 bg-white p-4">
+              <span class="block text-base font-semibold text-brand">MP3</span>
+              <span class="text-xs text-navy/60">Audio estándar</span>
+            </div>
+            <div class="rounded-lg border border-navy/10 bg-white p-4">
+              <span class="block text-base font-semibold text-brand">WAV</span>
+              <span class="text-xs text-navy/60">Sin pérdida</span>
+            </div>
+            <div class="rounded-lg border border-navy/10 bg-white p-4">
+              <span class="block text-base font-semibold text-brand">M4A / AAC</span>
+              <span class="text-xs text-navy/60">Notas de voz de móvil</span>
+            </div>
+            <div class="rounded-lg border border-navy/10 bg-white p-4">
+              <span class="block text-base font-semibold text-brand">MP4</span>
+              <span class="text-xs text-navy/60">Vídeo de clases y Zoom</span>
+            </div>
+            <div class="rounded-lg border border-navy/10 bg-white p-4">
+              <span class="block text-base font-semibold text-brand">MOV</span>
+              <span class="text-xs text-navy/60">Grabaciones iPhone/Mac</span>
+            </div>
+            <div class="rounded-lg border border-navy/10 bg-white p-4">
+              <span class="block text-base font-semibold text-brand">MKV / WEBM</span>
+              <span class="text-xs text-navy/60">Vídeo web y OBS</span>
+            </div>
+            <div class="rounded-lg border border-navy/10 bg-white p-4">
+              <span class="block text-base font-semibold text-brand">FLAC / OGG</span>
+              <span class="text-xs text-navy/60">Alta fidelidad</span>
+            </div>
+            <div class="rounded-lg border border-navy/10 bg-white p-4">
+              <span class="block text-base font-semibold text-brand">WMA / AVI</span>
+              <span class="text-xs text-navy/60">Archivos legacy</span>
+            </div>
+          </div>
+
+          <!-- Cuadro de Advertencia sobre vídeos sin pista de audio -->
+          <div class="mt-6 rounded-xl border border-amber-200 bg-amber-50/70 p-5 flex items-start gap-3.5">
+            <i data-lucide="alert-triangle" class="h-5 w-5 text-amber-600 shrink-0 mt-0.5"></i>
+            <div class="text-sm leading-relaxed text-amber-900">
+              <strong class="font-semibold">Detección de vídeos sin audio:</strong> Si intentas abrir un archivo de vídeo que no contiene ninguna pista sonora, Fonotinta lo analiza de inmediato y te muestra una alerta clara en español antes de iniciar, evitando pérdidas de tiempo.
+            </div>
+          </div>
+        </section>
+
+        <!-- 06. PREGUNTAS FRECUENTES (FAQ ACCORDION) -->
+        <section id="faq" class="scroll-mt-24">
+          <div class="flex items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wider text-brand">
+            <span>06</span> • <span>Dudas habituales</span>
+          </div>
+          <h2 class="text-3xl font-semibold tracking-tight text-navy md:text-4xl">
+            Preguntas frecuentes sobre Fonotinta
+          </h2>
+
+          <div class="mt-6 space-y-3" id="faq-container">
+            
+            <!-- FAQ Item 1 -->
+            <div class="rounded-xl border border-navy/10 bg-white p-6 transition">
+              <button class="flex w-full items-center justify-between text-left font-semibold text-lg text-navy focus:outline-none" onclick="toggleFaq(this)">
+                <span>¿Es realmente gratuito y sin suscripciones?</span>
+                <i data-lucide="chevron-down" class="h-5 w-5 text-brand transition-transform duration-200 shrink-0"></i>
+              </button>
+              <div class="faq-answer hidden mt-3 pt-3 border-t border-gray-100 text-sm leading-relaxed text-navy/70">
+                Sí, completamente. Fonotinta funciona de manera autónoma en tu propia computadora utilizando modelos de código abierto Faster-Whisper. No requiere registro, no pide claves de API, no tiene pasarelas de pago ni solicita tarjeta de crédito.
+              </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="rounded-xl border border-navy/10 bg-white p-6 transition">
+              <button class="flex w-full items-center justify-between text-left font-semibold text-lg text-navy focus:outline-none" onclick="toggleFaq(this)">
+                <span>¿Hay algún límite de duración en las grabaciones o límite mensual?</span>
+                <i data-lucide="chevron-down" class="h-5 w-5 text-brand transition-transform duration-200 shrink-0"></i>
+              </button>
+              <div class="faq-answer hidden mt-3 pt-3 border-t border-gray-100 text-sm leading-relaxed text-navy/70">
+                No hay ningún límite artificial. Puedes transcribir clases o reuniones de 1 hora, 2 horas o más tiempo. La aplicación utiliza un sistema de procesamiento por tramos de 5 minutos mediante streaming que no satura la memoria de tu computadora. Y al ejecutarse en tu propio equipo, no hay cobros por minuto ni cuotas mensuales.
+              </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="rounded-xl border border-navy/10 bg-white p-6 transition">
+              <button class="flex w-full items-center justify-between text-left font-semibold text-lg text-navy focus:outline-none" onclick="toggleFaq(this)">
+                <span>¿Funciona en una laptop o PC sin tarjeta gráfica dedicada (GPU)?</span>
+                <i data-lucide="chevron-down" class="h-5 w-5 text-brand transition-transform duration-200 shrink-0"></i>
+              </button>
+              <div class="faq-answer hidden mt-3 pt-3 border-t border-gray-100 text-sm leading-relaxed text-navy/70">
+                Sí, está optimizado específicamente para procesadores convencionales (CPU Intel Core i3/i5/i7 o AMD Ryzen) mediante cuantización INT8 con el motor Faster-Whisper / CTranslate2. No necesitas tarjeta gráfica dedicada ni hardware especial.
+              </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="rounded-xl border border-navy/10 bg-white p-6 transition">
+              <button class="flex w-full items-center justify-between text-left font-semibold text-lg text-navy focus:outline-none" onclick="toggleFaq(this)">
+                <span>¿Qué ocurre si se apaga la computadora o se va la luz en medio del proceso?</span>
+                <i data-lucide="chevron-down" class="h-5 w-5 text-brand transition-transform duration-200 shrink-0"></i>
+              </button>
+              <div class="faq-answer hidden mt-3 pt-3 border-t border-gray-100 text-sm leading-relaxed text-navy/70">
+                Cada tramo de 5 minutos completado se escribe de forma segura en disco en tu carpeta local. Si el proceso se interrumpe, al volver a abrir el mismo archivo la aplicación detectará el avance y te mostrará el botón «Continuar transcripción» para reanudar exactamente desde donde quedó, sin duplicar palabras ni perder tu tiempo.
+              </div>
+            </div>
+
+            <!-- FAQ Item 5 -->
+            <div class="rounded-xl border border-navy/10 bg-white p-6 transition">
+              <button class="flex w-full items-center justify-between text-left font-semibold text-lg text-navy focus:outline-none" onclick="toggleFaq(this)">
+                <span>¿Necesito tener Microsoft Word instalado para exportar a .docx?</span>
+                <i data-lucide="chevron-down" class="h-5 w-5 text-brand transition-transform duration-200 shrink-0"></i>
+              </button>
+              <div class="faq-answer hidden mt-3 pt-3 border-t border-gray-100 text-sm leading-relaxed text-navy/70">
+                No. El generador de documentos construye el archivo binario estándar <code>.docx</code> y el PDF <code>.pdf</code> de forma autónoma. Puedes abrir el archivo resultante en Word, LibreOffice, Google Docs o cualquier visor de PDF.
+              </div>
+            </div>
+
+            <!-- FAQ Item 6 -->
+            <div class="rounded-xl border border-navy/10 bg-white p-6 transition">
+              <button class="flex w-full items-center justify-between text-left font-semibold text-lg text-navy focus:outline-none" onclick="toggleFaq(this)">
+                <span>¿Cómo funciona la cola de múltiples vídeos?</span>
+                <i data-lucide="chevron-down" class="h-5 w-5 text-brand transition-transform duration-200 shrink-0"></i>
+              </button>
+              <div class="faq-answer hidden mt-3 pt-3 border-t border-gray-100 text-sm leading-relaxed text-navy/70">
+                Arrastra todos los vídeos que quieras a la ventana o selecciónalos en bloque. Aparecerán listados en una tabla. Al pulsar «Transcribir cola», el programa procesará el primer vídeo, lo marcará como completado y pasará inmediatamente al siguiente. Para cada vídeo completado tendrás botones directos de «Copiar», «Word» y «PDF».
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- BANNER CTA FINAL CON ONDAS DE SONIDO Y DESCARGA DIRECTA -->
+    <section class="px-5 pb-16 md:px-8 md:pb-24">
+      <div class="relative mx-auto max-w-[1020px] overflow-hidden rounded-[28px] bg-navy border border-white/10 p-8 sm:p-10 md:p-14 text-snow shadow-2xl">
+        
+        <!-- Canvas de partículas y ondas armónicas de sonido de fondo -->
+        <canvas id="cta-soundwave-particles" class="absolute inset-0 w-full h-full pointer-events-none opacity-45"></canvas>
+        
+        <!-- Resplandor radial de acento de marca -->
+        <div class="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-brand/25 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-emerald/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
+          <div class="max-w-[580px]">
+            <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-mono font-medium tracking-wider uppercase text-ice mb-4">
+              <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald"></span>
+              100% LOCAL · DOBLE CLIC Y LISTO
+            </div>
+
+            <h2 class="text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[42px] leading-tight">
+              Empieza a transcribir sin pagar nada ni registrarte
+            </h2>
+
+            <p class="mt-4 text-base text-snow/75 leading-relaxed">
+              Descarga el archivo ZIP portátil de 317 MB, descomprímelo y ejecuta <code class="font-mono text-xs px-2 py-0.5 rounded bg-white/10 text-ice border border-white/10">Fonotinta.exe</code>. No requiere instalación de drivers ni configuración de terminal.
+            </p>
+
+            <ul class="mt-6 space-y-2.5 text-sm text-snow/90 font-medium">
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check" class="h-4 w-4 text-emerald shrink-0"></i>
+                <span>No te pide tarjeta, ni correo electrónico, ni inicio de sesión.</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check" class="h-4 w-4 text-emerald shrink-0"></i>
+                <span>Tus grabaciones y audios se quedan en tu disco duro para siempre.</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check" class="h-4 w-4 text-emerald shrink-0"></i>
+                <span>Incluye FFmpeg y los modelos de reconocimiento listos para operar.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col items-start lg:items-end shrink-0">
+            <a href="downloads/Fonotinta_Windows_x64.zip" class="group inline-flex items-center gap-3 rounded-full bg-brand px-8 py-4 text-base font-semibold text-white shadow-xl shadow-brand/40 transition hover:bg-brand-hover hover:scale-[1.02] active:scale-[0.98]">
+              <i data-lucide="download" class="h-5 w-5 transition-transform group-hover:translate-y-0.5"></i>
+              <span>Descargar Fonotinta (.zip)</span>
+            </a>
+            <span class="mt-3 text-xs text-snow/60 font-mono">
+              317 MB · Para Windows 10 y 11 (64 bits)
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA CON BRANDING OFICIAL FONOTINTA -->
+  <footer class="border-t border-navy/10 bg-white px-5 py-12 md:px-8">
+    <div class="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-6 text-sm text-navy/60 sm:flex-row sm:items-center">
+      
+      <div class="flex items-center gap-4">
+        <a href="#" aria-label="Fonotinta Inicio">
+          <img src="brand/logo-horizontal-fondo-claro.svg" alt="Fonotinta" class="h-7 w-auto">
+        </a>
+        <span class="text-xs text-navy/40 font-normal">| Tu voz, hecha tinta. Solo en tu PC.</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-8 gap-y-2 text-xs font-semibold text-navy/75">
+        <a class="transition hover:text-brand" href="#como-funciona">Cómo funciona</a>
+        <a class="transition hover:text-brand" href="#grabaciones-largas">Grabaciones largas</a>
+        <a class="transition hover:text-brand" href="#cola-lotes">Cola por lotes</a>
+        <a class="transition hover:text-brand" href="#faq">Preguntas frecuentes</a>
+        <a class="transition hover:text-brand" href="downloads/Fonotinta_Windows_x64.zip">Descargar .exe</a>
+      </div>
+
+      <div class="text-xs text-navy/40 font-normal">
+        © 2026 Fonotinta • 100% Privado y Local en tu PC
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- SCRIPTS DE INTERACCIÓN Y CANVAS -->
+  <script>
+    // Inicializar iconos vectoriales Lucide
+    lucide.createIcons();
+
+    // =========================================================================
+    // MOTOR DE ONDAS DE SONIDO Y PARTÍCULAS AMBIENTALES
+    // =========================================================================
+    function createSoundwaveEngine(canvasId, customOptions = {}) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let time = Math.random() * 100;
+      let mouse = { x: -2000, y: -2000, targetX: -2000, targetY: -2000, radius: 220 };
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const parent = canvas.parentElement;
+        width = parent.offsetWidth;
+        height = parent.offsetHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.resetTransform();
+        ctx.scale(dpr, dpr);
+      }
+
+      // Constelación de partículas sutiles que flotan en el flujo de la onda
+      const particleCount = customOptions.particleCount || 80;
+      const particles = [];
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random(),
+          y: Math.random(),
+          size: Math.random() * 1.6 + 0.6,
+          speedX: (Math.random() - 0.5) * 0.0005,
+          speedY: (Math.random() - 0.5) * 0.0003,
+          baseAlpha: Math.random() * 0.20 + 0.07,
+          pulseSpeed: Math.random() * 0.02 + 0.008,
+          phaseOffset: Math.random() * Math.PI * 2
+        });
+      }
+
+      // Armónicos de ondas sonoras superpuestas
+      const waves = customOptions.waves || [
+        { freq: 0.0024, speed: 0.016, amp: 42, yOffset: 0.52, phase: 0.0 },
+        { freq: 0.0038, speed: 0.011, amp: 28, yOffset: 0.47, phase: 1.8 },
+        { freq: 0.0016, speed: 0.013, amp: 50, yOffset: 0.56, phase: 3.6 },
+        { freq: 0.0045, speed: 0.009, amp: 20, yOffset: 0.50, phase: 5.2 }
+      ];
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        if (e.clientY >= rect.top && e.clientY <= rect.bottom && e.clientX >= rect.left && e.clientX <= rect.right) {
+          mouse.targetX = e.clientX - rect.left;
+          mouse.targetY = e.clientY - rect.top;
+        } else {
+          mouse.targetX = -2000;
+          mouse.targetY = -2000;
+        }
+      });
+
+      // Variación cromática orgánica basada en la paleta oficial de Fonotinta:
+      // Azul Marca (#3440FF) -> Azul Hielo (#99B6FF) -> Verde Local (#10B981) -> Ámbar Progreso (#FF8E00)
+      function getWaveColor(offset, alpha = 0.18) {
+        const cycle = (time * 0.0006 + offset) % 1;
+        let r, g, b;
+
+        if (cycle < 0.35) {
+          // Fase 1: Azul Marca (#3440FF) hacia Azul Hielo (#99B6FF)
+          const t = cycle / 0.35;
+          r = Math.round(52 + (153 - 52) * t);
+          g = Math.round(64 + (182 - 64) * t);
+          b = 255;
+        } else if (cycle < 0.65) {
+          // Fase 2: Azul Hielo (#99B6FF) hacia Verde Local (#10B981)
+          const t = (cycle - 0.35) / 0.30;
+          r = Math.round(153 + (16 - 153) * t);
+          g = Math.round(182 + (185 - 182) * t);
+          b = Math.round(255 + (129 - 255) * t);
+        } else if (cycle < 0.85) {
+          // Fase 3: Verde Local (#10B981) hacia Ámbar Progreso (#FF8E00)
+          const t = (cycle - 0.65) / 0.20;
+          r = Math.round(16 + (255 - 16) * t);
+          g = Math.round(185 + (142 - 185) * t);
+          b = Math.round(129 + (0 - 129) * t);
+        } else {
+          // Fase 4: Retorno suave al Azul Marca (#3440FF)
+          const t = (cycle - 0.85) / 0.15;
+          r = Math.round(255 + (52 - 255) * t);
+          g = Math.round(142 + (64 - 142) * t);
+          b = Math.round(0 + (255 - 0) * t);
+        }
+
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+
+      function draw() {
+        time += 1;
+        ctx.clearRect(0, 0, width, height);
+
+        mouse.x += (mouse.targetX - mouse.x) * 0.05;
+        mouse.y += (mouse.targetY - mouse.y) * 0.05;
+
+        // 1. Ondas armónicas de sonido
+        waves.forEach((w, waveIdx) => {
+          ctx.beginPath();
+          ctx.strokeStyle = getWaveColor(waveIdx * 0.25, 0.17);
+          ctx.lineWidth = 1.15;
+
+          const step = 9;
+          const points = [];
+          const baseMidY = height * w.yOffset;
+
+          for (let x = 0; x <= width + step; x += step) {
+            const wave1 = Math.sin(x * w.freq + time * w.speed + w.phase) * w.amp;
+            const wave2 = Math.sin(x * (w.freq * 2.2) - time * (w.speed * 0.7) + waveIdx) * (w.amp * 0.35);
+            let y = baseMidY + wave1 + wave2;
+
+            const dx = x - mouse.x;
+            const dy = y - mouse.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < mouse.radius) {
+              const force = (1 - dist / mouse.radius);
+              y += Math.sin(dist * 0.07 - time * 0.08) * 14 * force;
+            }
+
+            points.push({ x, y });
+            if (x === 0) {
+              ctx.moveTo(x, y);
+            } else {
+              ctx.lineTo(x, y);
+            }
+          }
+          ctx.stroke();
+
+          // Puntos y partículas luminosas a lo largo de las crestas
+          const pointStep = 7;
+          for (let i = 0; i < points.length; i += pointStep) {
+            const pt = points[i];
+            const pulse = (Math.sin(time * 0.04 + i * 0.5) + 1) * 0.5;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 0.9 + pulse * 0.7, 0, Math.PI * 2);
+            ctx.fillStyle = getWaveColor(waveIdx * 0.25 + 0.1, 0.28 + pulse * 0.22);
+            ctx.fill();
+          }
+        });
+
+        // 2. Partículas etéreas flotantes
+        particles.forEach((p, idx) => {
+          p.x += p.speedX;
+          p.y += p.speedY;
+
+          if (p.x < 0) p.x = 1;
+          if (p.x > 1) p.x = 0;
+          if (p.y < 0) p.y = 1;
+          if (p.y > 1) p.y = 0;
+
+          const px = p.x * width;
+          const py = p.y * height;
+
+          const alphaPulse = Math.sin(time * p.pulseSpeed + p.phaseOffset) * 0.06 + p.baseAlpha;
+          const color = getWaveColor(idx * 0.03, alphaPulse);
+
+          ctx.beginPath();
+          ctx.arc(px, py, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.fill();
+        });
+
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      draw();
+    }
+
+    // Inicializar ondas en el Hero principal y en el Banner CTA inferior
+    createSoundwaveEngine('soundwave-particles');
+    createSoundwaveEngine('cta-soundwave-particles', {
+      particleCount: 65,
+      waves: [
+        { freq: 0.0032, speed: 0.015, amp: 30, yOffset: 0.52, phase: 0.0 },
+        { freq: 0.0050, speed: 0.011, amp: 20, yOffset: 0.46, phase: 2.1 },
+        { freq: 0.0022, speed: 0.013, amp: 36, yOffset: 0.56, phase: 4.2 }
+      ]
+    });
+
+    // Acordeón de Preguntas Frecuentes
+    function toggleFaq(btn) {
+      const answer = btn.nextElementSibling;
+      const icon = btn.querySelector('[data-lucide="chevron-down"]');
+      const isHidden = answer.classList.contains('hidden');
+
+      document.querySelectorAll('.faq-answer').forEach(el => {
+        if (el !== answer) el.classList.add('hidden');
+      });
+      document.querySelectorAll('#faq-container [data-lucide="chevron-down"]').forEach(i => {
+        if (i !== icon) i.style.transform = 'rotate(0deg)';
+      });
+
+      if (isHidden) {
+        answer.classList.remove('hidden');
+        if (icon) icon.style.transform = 'rotate(180deg)';
+      } else {
+        answer.classList.add('hidden');
+        if (icon) icon.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    // Botón de demostración de copiado
+    function demoCopyText(btn) {
+      const textToCopy = `[01:05:12 – 01:05:40]\nComo pudimos observar en los resultados del trimestre, la productividad creció un 14% sin comprometer los estándares de calidad de la investigación...\n\n[01:05:41 – 01:06:05]\nEs fundamental que los equipos conserven este ritmo durante la siguiente fase de desarrollo.`;
+      
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const originalHtml = btn.innerHTML;
+        btn.innerHTML = `<i data-lucide="check" class="h-3.5 w-3.5 text-snow"></i><span>¡Texto copiado!</span>`;
+        lucide.createIcons();
+
+        setTimeout(() => {
+          btn.innerHTML = originalHtml;
+          lucide.createIcons();
+        }, 2000);
+      }).catch(err => {
+        console.error('Error al copiar:', err);
+      });
+    }
+  </script>
+
+</body>
+</html>

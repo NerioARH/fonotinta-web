@@ -1,0 +1,6 @@
+# .gitignore para la web de Fonotinta
+downloads/*.zip
+downloads/*.exe
+.DS_Store
+Thumbs.db
+*.log
