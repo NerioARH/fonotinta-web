@@ -3,76 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'self'; form-action https://fonotinta.gumroad.com;">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Fonotinta · Tu voz, hecha tinta. Solo en tu PC.</title>
-  <meta name="description" content="Fonotinta transcribe clases, entrevistas y reuniones a documentos Word (.docx) y PDF con IA 100% local en tu propio procesador. Sin internet, sin suscripciones y protegido ante apagones.">
-  
+  <meta name="description" content="Fonotinta transcribe clases, entrevistas y reuniones a documentos Word (.docx) y PDF con IA 100% local en tu propio procesador. Prueba gratis 3 días, luego 3,99 $/mes.">
+
   <!-- Favicons oficiales de Fonotinta -->
   <link rel="icon" type="image/svg+xml" href="brand/favicon-simplificado-azul.svg">
   <link rel="icon" type="image/x-icon" href="brand/fonotinta.ico">
   <link rel="apple-touch-icon" href="brand/icono-app-azul-marca-128.png">
 
-  <!-- Tipografía Oficial: Inter (Principal) y JetBrains Mono (Metadatos y tiempos) -->
+  <!-- Tipografía Oficial: Inter (Principal) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Iconos Vectoriales Lucide -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['"JetBrains Mono"', '"Consolas"', 'monospace'],
-          },
-          colors: {
-            navy: '#0A0F1D',
-            brand: '#3440FF',
-            'brand-hover': '#2632E6',
-            ice: '#99B6FF',
-            local: '#10B981',
-            progress: '#FF8E00',
-            snow: '#F8FAFC',
-            surface: '#1E293B',
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    ::selection {
-      background-color: #3440FF;
-      color: #F8FAFC;
-    }
-    .hero-radial-glow {
-      background: radial-gradient(circle at 75% 25%, rgba(153, 182, 255, 0.22), transparent 45%),
-                  radial-gradient(circle at 20% 80%, rgba(255, 142, 0, 0.12), transparent 35%),
-                  radial-gradient(circle at 50% 50%, rgba(52, 64, 255, 0.08), transparent 50%);
-    }
-    .card-hover-effect {
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .card-hover-effect:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px -10px rgba(10, 15, 29, 0.08);
-    }
-    /* Animación de barras del reproductor de sonido */
-    @keyframes wavePulse {
-      0%, 100% { height: 6px; }
-      50% { height: 22px; }
-    }
-    .wave-bar:nth-child(1) { animation: wavePulse 1.1s infinite ease-in-out 0.1s; }
-    .wave-bar:nth-child(2) { animation: wavePulse 1.1s infinite ease-in-out 0.3s; }
-    .wave-bar:nth-child(3) { animation: wavePulse 1.1s infinite ease-in-out 0.2s; }
-    .wave-bar:nth-child(4) { animation: wavePulse 1.1s infinite ease-in-out 0.45s; }
-    .wave-bar:nth-child(5) { animation: wavePulse 1.1s infinite ease-in-out 0.35s; }
-    .wave-bar:nth-child(6) { animation: wavePulse 1.1s infinite ease-in-out 0.2s; }
-  </style>
+  <!-- Hoja de estilos precompilada (sin Play CDN en runtime) -->
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body class="bg-[#FBFBFC] text-navy font-sans antialiased selection:bg-brand selection:text-snow">
 
@@ -93,7 +40,7 @@
       <!-- Enlaces de navegación -->
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-snow/75">
         <a href="#como-funciona" class="transition hover:text-snow">Cómo funciona</a>
-        <a href="#ventajas-local" class="transition hover:text-snow">Local vs Nube</a>
+        <a href="#comparativa" class="transition hover:text-snow">Local vs Nube</a>
         <a href="#grabaciones-largas" class="transition hover:text-snow">Grabaciones >1h</a>
         <a href="#cola-lotes" class="transition hover:text-snow">Cola de vídeos</a>
         <a href="#faq" class="transition hover:text-snow">Preguntas frecuentes</a>
@@ -101,9 +48,9 @@
 
       <!-- Botón de acción principal en el header -->
       <div class="flex items-center gap-3">
-        <a href="https://github.com/NerioARH/fonotinta-releases/releases/latest/download/Fonotinta_Windows_x64.zip" class="group inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg bg-brand px-5 text-sm font-medium text-snow shadow-sm transition hover:bg-brand-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+        <a href="https://fonotinta.gumroad.com/l/fonotinta" target="_blank" rel="noopener noreferrer" class="group inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg bg-brand px-5 text-sm font-medium text-snow shadow-sm transition hover:bg-brand-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
           <i data-lucide="download" class="h-4 w-4 transition-transform group-hover:translate-y-0.5"></i>
-          <span>Descargar gratis (.exe)</span>
+          <span>Probar 3 días gratis</span>
         </a>
       </div>
     </div>
@@ -149,14 +96,14 @@
             </h1>
 
             <p class="mt-6 text-lg leading-relaxed text-snow/75 md:text-xl font-normal">
-              Pasa tus clases, entrevistas y reuniones a documentos Word (.docx) y PDF con inteligencia artificial local que se ejecuta <strong>en tu propio procesador</strong>. Sin subir tus grabaciones a internet, sin suscripciones mensuales y protegido ante apagones.
+              Pasa tus clases, entrevistas y reuniones a documentos Word (.docx) y PDF con inteligencia artificial local que se ejecuta <strong>en tu propio procesador</strong>. Tus grabaciones jamás salen de tu disco duro, con recuperación automática ante apagones. Prueba gratis de 3 días y después solo <strong>3,99 $/mes</strong>.
             </p>
 
             <!-- Botones de Acción -->
             <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <a href="https://github.com/NerioARH/fonotinta-releases/releases/latest/download/Fonotinta_Windows_x64.zip" class="group inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-brand px-7 py-3 text-base font-medium text-snow transition hover:bg-brand-hover shadow-md shadow-brand/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+              <a href="https://fonotinta.gumroad.com/l/fonotinta" target="_blank" rel="noopener noreferrer" class="group inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-brand px-7 py-3 text-base font-medium text-snow transition hover:bg-brand-hover shadow-md shadow-brand/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
                 <i data-lucide="download" class="h-5 w-5 transition-transform group-hover:scale-105"></i>
-                <span>Descargar Fonotinta para Windows (.exe)</span>
+                <span>Empezar 3 días gratis (3,99 $/mes)</span>
               </a>
 
               <a href="#como-funciona" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/20 bg-surface/60 px-6 py-3 text-base font-medium text-snow transition hover:bg-surface hover:border-white/40">
@@ -174,7 +121,7 @@
                 <i data-lucide="cpu" class="h-4 w-4 text-ice"></i> Optimizado para CPU (Sin tarjeta gráfica)
               </span>
               <span class="flex items-center gap-2">
-                <i data-lucide="wifi-off" class="h-4 w-4 text-ice"></i> Funciona sin conexión a internet
+                <i data-lucide="wifi-off" class="h-4 w-4 text-ice"></i> Audio procesado 100% sin conexión (solo activación puntual)
               </span>
             </div>
           </div>
@@ -283,7 +230,7 @@
 
                 <!-- Barra de Acciones del Mockup -->
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-xs">
-                  <button id="hero-demo-copy-btn" onclick="demoCopyText(this)" class="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 font-medium text-snow transition hover:bg-brand-hover shadow-sm">
+                  <button id="hero-demo-copy-btn" data-demo-copy="1" class="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 font-medium text-snow transition hover:bg-brand-hover shadow-sm">
                     <i data-lucide="copy" class="h-3.5 w-3.5"></i>
                     <span>Copiar todo el texto</span>
                   </button>
@@ -309,7 +256,7 @@
     </section>
 
         <!-- 1. BARRA DE PILARES DE RENDIMIENTO Y PRIVACIDAD -->
-    <section class="border-b border-navy/10 bg-slate-50/70 py-6 px-5 md:px-8">
+    <section id="como-funciona" class="border-b border-navy/10 bg-slate-50/70 py-6 px-5 md:px-8">
       <div class="mx-auto max-w-[1200px] grid grid-cols-2 md:grid-cols-4 gap-6 text-navy">
         <div class="flex items-center gap-3">
           <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald/10 text-emerald">
@@ -347,14 +294,14 @@
           </div>
           <div>
             <div class="text-sm font-bold tracking-tight">Sin Límite de Minutos</div>
-            <div class="text-xs text-navy/60 font-medium">Sin cuotas ni suscripciones</div>
+            <div class="text-xs text-navy/60 font-medium">Tarifa plana 3,99 $/mes · Sin cobros por minuto</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 2. BENTO GRID: ARQUITECTURA PARA GRABACIONES EXTENSAS (>1H) -->
-    <section id="arquitectura" class="py-16 md:py-24 px-5 md:px-8">
+    <section id="grabaciones-largas" class="py-16 md:py-24 px-5 md:px-8">
       <div class="mx-auto max-w-[1200px]">
         <div class="max-w-2xl">
           <div class="inline-flex items-center gap-2 rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand mb-3">
@@ -605,7 +552,7 @@
                     </td>
                     <td class="py-3 px-4 text-right">
                       <div class="inline-flex items-center gap-1.5 justify-end">
-                        <button onclick="alert('Texto copiado al portapapeles')" class="inline-flex items-center gap-1 rounded bg-white border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 transition shadow-2xs">
+                        <button data-row-copy="1" class="inline-flex items-center gap-1 rounded bg-white border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 transition shadow-2xs">
                           <i data-lucide="copy" class="h-3 w-3 text-slate-400"></i> Copiar
                         </button>
                         <button class="inline-flex items-center gap-1 rounded bg-white border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 transition shadow-2xs">
@@ -689,7 +636,7 @@
                 <span class="text-xs font-semibold text-navy">Documento listo para exportar</span>
               </div>
               <div class="flex items-center gap-2">
-                <button onclick="demoCopyText(this)" class="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-hover shadow-xs transition">
+                <button data-demo-copy="1" class="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-hover shadow-xs transition">
                   <i data-lucide="copy" class="h-3.5 w-3.5"></i>
                   <span>Copiar todo el texto</span>
                 </button>
@@ -738,7 +685,7 @@
             Control Total de tu Texto
           </div>
           <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-navy leading-tight">
-            Copia directa y exportación a Word y PDF sin suscripciones
+            Copia directa y exportación a Word y PDF al instante
           </h2>
           <p class="text-base text-navy/70 leading-relaxed">
             Corrige cualquier palabra o término directamente en el editor antes de guardar. Tú decides si quieres incluir marcas de tiempo cronológicas o texto continuo fluido.
@@ -878,7 +825,7 @@
               <tr>
                 <td class="py-4 px-6 font-semibold text-navy">Límite de minutos</td>
                 <td class="py-4 px-6 bg-brand/5 font-bold text-emerald border-x border-brand/20">
-                  ✓ Ilimitado y gratis siempre
+                  ✓ Minutos ilimitados · 3,99 $/mes (3 días gratis)
                 </td>
                 <td class="py-4 px-6 text-rose-600">30 - 60 min gratis (luego $15 - $30/mes)</td>
               </tr>
@@ -899,7 +846,7 @@
               <tr>
                 <td class="py-4 px-6 font-semibold text-navy">Conexión requerida</td>
                 <td class="py-4 px-6 bg-brand/5 font-bold text-emerald border-x border-brand/20">
-                  ✓ Funciona sin internet
+                  ✓ Transcribe offline (verificación puntual de licencia)
                 </td>
                 <td class="py-4 px-6 text-rose-600">Obligatoria (subida lenta de archivos)</td>
               </tr>
@@ -940,10 +887,10 @@
           <div class="rounded-2xl border border-navy/10 bg-white p-6 shadow-xs hover:border-brand/30 transition">
             <h3 class="text-base font-bold text-navy flex items-start gap-2.5">
               <i data-lucide="help-circle" class="h-5 w-5 text-brand shrink-0 mt-0.5"></i>
-              <span>¿Es realmente gratuito y sin suscripciones?</span>
+              <span>¿Cómo funciona la prueba de 3 días gratis y el plan de 3,99 $/mes?</span>
             </h3>
             <p class="mt-3 text-sm text-navy/70 leading-relaxed pl-7">
-              Sí, completamente. Fonotinta funciona de manera autónoma en tu propia computadora utilizando modelos de código abierto Faster-Whisper. No requiere registro, no pide claves de API, no tiene pasarelas de pago ni solicita tarjeta de crédito.
+              Incluye un periodo de prueba gratuita para comprobar su funcionamiento en tu PC y luego una suscripción plana de 3,99 USD/mes gestionada de forma segura mediante Gumroad (sin límites ni cobros por minuto). Puedes cancelar con un solo clic antes de la renovación.
             </p>
           </div>
 
@@ -1015,21 +962,21 @@
           <div class="max-w-[580px]">
             <div class="inline-flex items-center gap-2 text-xs font-semibold text-emerald tracking-wide mb-3">
               <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald"></span>
-              <span>100% local · Doble clic y listo</span>
+              <span>Prueba gratis 3 días · Luego 3,99 $/mes</span>
             </div>
 
             <h2 class="text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[42px] leading-tight">
-              Empieza a transcribir sin pagar nada ni registrarte
+              Empieza hoy con 3 días de prueba gratuita
             </h2>
 
             <p class="mt-4 text-base text-snow/75 leading-relaxed">
-              Descarga el archivo ZIP portátil de 317 MB, descomprímelo y ejecuta <code class="font-mono text-xs px-2 py-0.5 rounded bg-white/10 text-ice border border-white/10">Fonotinta.exe</code>. No requiere instalación de drivers ni configuración de terminal.
+              Suscripción protegida en Gumroad, descarga privada instantánea para Windows 10/11 y activación mediante tu clave personal. Ejecuta <code class="font-mono text-xs px-2 py-0.5 rounded bg-white/10 text-ice border border-white/10">Fonotinta.exe</code> y transcribe sin límites.
             </p>
 
             <ul class="mt-6 space-y-2.5 text-sm text-snow/90 font-medium">
               <li class="flex items-center gap-2.5">
                 <i data-lucide="check" class="h-4 w-4 text-emerald shrink-0"></i>
-                <span>No te pide tarjeta, ni correo electrónico, ni inicio de sesión.</span>
+                <span>Pago seguro gestionado por Gumroad · Cancela cuando quieras en 1 clic.</span>
               </li>
               <li class="flex items-center gap-2.5">
                 <i data-lucide="check" class="h-4 w-4 text-emerald shrink-0"></i>
@@ -1043,12 +990,12 @@
           </div>
 
           <div class="flex flex-col items-start lg:items-end shrink-0">
-            <a href="https://github.com/NerioARH/fonotinta-releases/releases/latest/download/Fonotinta_Windows_x64.zip" class="group inline-flex items-center gap-3 rounded-full bg-brand px-8 py-4 text-base font-semibold text-white shadow-xl shadow-brand/40 transition hover:bg-brand-hover hover:scale-[1.02] active:scale-[0.98]">
+            <a href="https://fonotinta.gumroad.com/l/fonotinta" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-3 rounded-full bg-brand px-8 py-4 text-base font-semibold text-white shadow-xl shadow-brand/40 transition hover:bg-brand-hover hover:scale-[1.02] active:scale-[0.98]">
               <i data-lucide="download" class="h-5 w-5 transition-transform group-hover:translate-y-0.5"></i>
-              <span>Descargar Fonotinta (.zip)</span>
+              <span>Obtener 3 días gratis en Gumroad</span>
             </a>
             <span class="mt-3 text-xs text-snow/60">
-              317 MB · Para Windows 10 y 11 (64 bits)
+              Prueba gratuita · Después 3,99 $/mes · Windows 10 y 11 (64 bits)
             </span>
           </div>
         </div>
@@ -1069,12 +1016,14 @@
         <span class="text-xs text-navy/40 font-normal">| Tu voz, hecha tinta. Solo en tu PC.</span>
       </div>
 
-      <div class="flex flex-wrap items-center gap-x-8 gap-y-2 text-xs font-semibold text-navy/75">
-        <a class="transition hover:text-brand" href="#como-funciona">Cómo funciona</a>
-        <a class="transition hover:text-brand" href="#grabaciones-largas">Grabaciones largas</a>
-        <a class="transition hover:text-brand" href="#cola-lotes">Cola por lotes</a>
-        <a class="transition hover:text-brand" href="#faq">Preguntas frecuentes</a>
-        <a class="transition hover:text-brand" href="https://github.com/NerioARH/fonotinta-releases/releases/latest/download/Fonotinta_Windows_x64.zip">Descargar .exe</a>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-navy/75">
+        <a class="transition hover:text-brand" href="#grabaciones-largas">Arquitectura</a>
+        <a class="transition hover:text-brand" href="#comparativa">Comparativa</a>
+        <a class="transition hover:text-brand" href="#faq">FAQ</a>
+        <a class="transition hover:text-brand" href="terminos.html">Términos de Uso</a>
+        <a class="transition hover:text-brand" href="privacidad.html">Privacidad</a>
+        <a class="transition hover:text-brand" href="reembolsos.html">Reembolsos</a>
+        <a class="transition hover:text-brand" href="aviso-legal.html">Aviso Legal</a>
       </div>
 
       <div class="text-xs text-navy/40 font-normal">
@@ -1084,236 +1033,8 @@
     </div>
   </footer>
 
-  <!-- SCRIPTS DE INTERACCIÓN Y CANVAS -->
-  <script>
-    // Inicializar iconos vectoriales Lucide
-    lucide.createIcons();
-
-    // =========================================================================
-    // MOTOR DE ONDAS DE SONIDO Y PARTÍCULAS AMBIENTALES
-    // =========================================================================
-    function createSoundwaveEngine(canvasId, customOptions = {}) {
-      const canvas = document.getElementById(canvasId);
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let width = 0;
-      let height = 0;
-      let time = Math.random() * 100;
-      let mouse = { x: -2000, y: -2000, targetX: -2000, targetY: -2000, radius: 220 };
-
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const parent = canvas.parentElement;
-        width = parent.offsetWidth;
-        height = parent.offsetHeight;
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
-        ctx.resetTransform();
-        ctx.scale(dpr, dpr);
-      }
-
-      // Constelación de partículas sutiles que flotan en el flujo de la onda
-      const particleCount = customOptions.particleCount || 80;
-      const particles = [];
-      for (let i = 0; i < particleCount; i++) {
-        particles.push({
-          x: Math.random(),
-          y: Math.random(),
-          size: Math.random() * 1.6 + 0.6,
-          speedX: (Math.random() - 0.5) * 0.0005,
-          speedY: (Math.random() - 0.5) * 0.0003,
-          baseAlpha: Math.random() * 0.20 + 0.07,
-          pulseSpeed: Math.random() * 0.02 + 0.008,
-          phaseOffset: Math.random() * Math.PI * 2
-        });
-      }
-
-      // Armónicos de ondas sonoras superpuestas
-      const waves = customOptions.waves || [
-        { freq: 0.0024, speed: 0.016, amp: 42, yOffset: 0.52, phase: 0.0 },
-        { freq: 0.0038, speed: 0.011, amp: 28, yOffset: 0.47, phase: 1.8 },
-        { freq: 0.0016, speed: 0.013, amp: 50, yOffset: 0.56, phase: 3.6 },
-        { freq: 0.0045, speed: 0.009, amp: 20, yOffset: 0.50, phase: 5.2 }
-      ];
-
-      window.addEventListener('resize', resize);
-      window.addEventListener('mousemove', (e) => {
-        const rect = canvas.getBoundingClientRect();
-        if (e.clientY >= rect.top && e.clientY <= rect.bottom && e.clientX >= rect.left && e.clientX <= rect.right) {
-          mouse.targetX = e.clientX - rect.left;
-          mouse.targetY = e.clientY - rect.top;
-        } else {
-          mouse.targetX = -2000;
-          mouse.targetY = -2000;
-        }
-      });
-
-      // Variación cromática orgánica basada en la paleta oficial de Fonotinta:
-      // Azul Marca (#3440FF) -> Azul Hielo (#99B6FF) -> Verde Local (#10B981) -> Ámbar Progreso (#FF8E00)
-      function getWaveColor(offset, alpha = 0.18) {
-        const cycle = (time * 0.0006 + offset) % 1;
-        let r, g, b;
-
-        if (cycle < 0.35) {
-          // Fase 1: Azul Marca (#3440FF) hacia Azul Hielo (#99B6FF)
-          const t = cycle / 0.35;
-          r = Math.round(52 + (153 - 52) * t);
-          g = Math.round(64 + (182 - 64) * t);
-          b = 255;
-        } else if (cycle < 0.65) {
-          // Fase 2: Azul Hielo (#99B6FF) hacia Verde Local (#10B981)
-          const t = (cycle - 0.35) / 0.30;
-          r = Math.round(153 + (16 - 153) * t);
-          g = Math.round(182 + (185 - 182) * t);
-          b = Math.round(255 + (129 - 255) * t);
-        } else if (cycle < 0.85) {
-          // Fase 3: Verde Local (#10B981) hacia Ámbar Progreso (#FF8E00)
-          const t = (cycle - 0.65) / 0.20;
-          r = Math.round(16 + (255 - 16) * t);
-          g = Math.round(185 + (142 - 185) * t);
-          b = Math.round(129 + (0 - 129) * t);
-        } else {
-          // Fase 4: Retorno suave al Azul Marca (#3440FF)
-          const t = (cycle - 0.85) / 0.15;
-          r = Math.round(255 + (52 - 255) * t);
-          g = Math.round(142 + (64 - 142) * t);
-          b = Math.round(0 + (255 - 0) * t);
-        }
-
-        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-      }
-
-      function draw() {
-        time += 1;
-        ctx.clearRect(0, 0, width, height);
-
-        mouse.x += (mouse.targetX - mouse.x) * 0.05;
-        mouse.y += (mouse.targetY - mouse.y) * 0.05;
-
-        // 1. Ondas armónicas de sonido
-        waves.forEach((w, waveIdx) => {
-          ctx.beginPath();
-          ctx.strokeStyle = getWaveColor(waveIdx * 0.25, 0.17);
-          ctx.lineWidth = 1.15;
-
-          const step = 9;
-          const points = [];
-          const baseMidY = height * w.yOffset;
-
-          for (let x = 0; x <= width + step; x += step) {
-            const wave1 = Math.sin(x * w.freq + time * w.speed + w.phase) * w.amp;
-            const wave2 = Math.sin(x * (w.freq * 2.2) - time * (w.speed * 0.7) + waveIdx) * (w.amp * 0.35);
-            let y = baseMidY + wave1 + wave2;
-
-            const dx = x - mouse.x;
-            const dy = y - mouse.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < mouse.radius) {
-              const force = (1 - dist / mouse.radius);
-              y += Math.sin(dist * 0.07 - time * 0.08) * 14 * force;
-            }
-
-            points.push({ x, y });
-            if (x === 0) {
-              ctx.moveTo(x, y);
-            } else {
-              ctx.lineTo(x, y);
-            }
-          }
-          ctx.stroke();
-
-          // Puntos y partículas luminosas a lo largo de las crestas
-          const pointStep = 7;
-          for (let i = 0; i < points.length; i += pointStep) {
-            const pt = points[i];
-            const pulse = (Math.sin(time * 0.04 + i * 0.5) + 1) * 0.5;
-            ctx.beginPath();
-            ctx.arc(pt.x, pt.y, 0.9 + pulse * 0.7, 0, Math.PI * 2);
-            ctx.fillStyle = getWaveColor(waveIdx * 0.25 + 0.1, 0.28 + pulse * 0.22);
-            ctx.fill();
-          }
-        });
-
-        // 2. Partículas etéreas flotantes
-        particles.forEach((p, idx) => {
-          p.x += p.speedX;
-          p.y += p.speedY;
-
-          if (p.x < 0) p.x = 1;
-          if (p.x > 1) p.x = 0;
-          if (p.y < 0) p.y = 1;
-          if (p.y > 1) p.y = 0;
-
-          const px = p.x * width;
-          const py = p.y * height;
-
-          const alphaPulse = Math.sin(time * p.pulseSpeed + p.phaseOffset) * 0.06 + p.baseAlpha;
-          const color = getWaveColor(idx * 0.03, alphaPulse);
-
-          ctx.beginPath();
-          ctx.arc(px, py, p.size, 0, Math.PI * 2);
-          ctx.fillStyle = color;
-          ctx.fill();
-        });
-
-        requestAnimationFrame(draw);
-      }
-
-      resize();
-      draw();
-    }
-
-    // Inicializar ondas en el Hero principal y en el Banner CTA inferior
-    createSoundwaveEngine('soundwave-particles');
-    createSoundwaveEngine('cta-soundwave-particles', {
-      particleCount: 65,
-      waves: [
-        { freq: 0.0032, speed: 0.015, amp: 30, yOffset: 0.52, phase: 0.0 },
-        { freq: 0.0050, speed: 0.011, amp: 20, yOffset: 0.46, phase: 2.1 },
-        { freq: 0.0022, speed: 0.013, amp: 36, yOffset: 0.56, phase: 4.2 }
-      ]
-    });
-
-    // Acordeón de Preguntas Frecuentes
-    function toggleFaq(btn) {
-      const answer = btn.nextElementSibling;
-      const icon = btn.querySelector('[data-lucide="chevron-down"]');
-      const isHidden = answer.classList.contains('hidden');
-
-      document.querySelectorAll('.faq-answer').forEach(el => {
-        if (el !== answer) el.classList.add('hidden');
-      });
-      document.querySelectorAll('#faq-container [data-lucide="chevron-down"]').forEach(i => {
-        if (i !== icon) i.style.transform = 'rotate(0deg)';
-      });
-
-      if (isHidden) {
-        answer.classList.remove('hidden');
-        if (icon) icon.style.transform = 'rotate(180deg)';
-      } else {
-        answer.classList.add('hidden');
-        if (icon) icon.style.transform = 'rotate(0deg)';
-      }
-    }
-
-    // Botón de demostración de copiado
-    function demoCopyText(btn) {
-      const textToCopy = `[01:05:12 – 01:05:40]\nComo pudimos observar en los resultados del trimestre, la productividad creció un 14% sin comprometer los estándares de calidad de la investigación...\n\n[01:05:41 – 01:06:05]\nEs fundamental que los equipos conserven este ritmo durante la siguiente fase de desarrollo.`;
-      
-      navigator.clipboard.writeText(textToCopy).then(() => {
-        const originalHtml = btn.innerHTML;
-        btn.innerHTML = `<i data-lucide="check" class="h-3.5 w-3.5 text-snow"></i><span>¡Texto copiado!</span>`;
-        lucide.createIcons();
-
-        setTimeout(() => {
-          btn.innerHTML = originalHtml;
-          lucide.createIcons();
-        }, 2000);
-      }).catch(err => {
-        console.error('Error al copiar:', err);
-      });
-    }
-  </script>
-
+  <!-- SCRIPTS DE INTERACCIÓN Y CANVAS (CSP Strict Self-Hosted) -->
+  <script src="assets/lucide.min.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>

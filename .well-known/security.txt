@@ -1,0 +1,5 @@
+Contact: https://nerioarh.github.io/fonotinta-web/aviso-legal.html
+Expires: 2027-11-29T23:59:59.000Z
+Preferred-Languages: es, en
+Canonical: https://nerioarh.github.io/fonotinta-web/.well-known/security.txt
+Policy: https://nerioarh.github.io/fonotinta-web/privacidad.html
