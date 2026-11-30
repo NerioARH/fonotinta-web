@@ -43,31 +43,32 @@
 
       <section class="space-y-2.5 text-sm sm:text-base text-navy/80 leading-relaxed">
         <h2 class="text-lg font-bold text-navy">1. Cero Subida de Audios, Vídeos ni Transcripciones</h2>
-        <p>El principio técnico fundamental de <strong>Fonotinta</strong> es la privacidad absoluta sobre tus grabaciones. <strong>Ni el programa de escritorio ni este sitio web cargan, escuchan, almacenan o transmiten tus archivos de audio, vídeo ni textos transcritos a la nube o a servidores de terceros.</strong> Todo el reconocimiento se ejecuta localmente dentro de tu PC.</p>
+        <p>El principio técnico fundamental de <strong>Fonotinta</strong> es la privacidad absoluta sobre tus grabaciones. <strong>Ni el programa de escritorio ni este sitio web cargan, escuchan, almacenan o transmiten tus archivos de audio, vídeo ni textos transcritos a la nube o a servidores propios o de terceros.</strong> Todo el procesamiento de voz y exportación se ejecuta localmente dentro de tu PC.</p>
       </section>
 
       <section class="space-y-2.5 text-sm sm:text-base text-navy/80 leading-relaxed">
-        <h2 class="text-lg font-bold text-navy">2. Datos Recopilados para Verificación de Licencias</h2>
-        <p>Para gestionar suscripciones válidas y prevenir usos fraudulentos, el software trata exclusivamente:</p>
+        <h2 class="text-lg font-bold text-navy">2. Datos Técnicos Tratados para Licencias y Modelos Locales</h2>
+        <p>Para validar suscripciones legítimas, descargar los pesos de IA locales y prevenir manipulaciones, la aplicación trata únicamente los datos mínimos necesarios:</p>
         <ul class="list-disc pl-5 space-y-1.5">
-          <li><strong>Clave de licencia de Gumroad:</strong> Validada mediante conexión HTTPS cifrada contra <code>api.gumroad.com</code>.</li>
-          <li><strong>Huella criptográfica local del dispositivo:</strong> Se genera localmente combinando el identificador del sistema Windows para cifrar tu almacén de licencia en tu disco duro (<code>%LOCALAPPDATA%\Fonotinta</code>) e impedir copia no autorizada a terceros ordenadores.</li>
+          <li><strong>Clave de licencia de Gumroad:</strong> Validada mediante conexión HTTPS cifrada contra el punto oficial <code>api.gumroad.com</code> para confirmar vigencia, reembolsos o límite de dispositivos.</li>
+          <li><strong>Huella criptográfica local e integridad temporal:</strong> Generada localmente mediante identificadores de hardware de Windows exclusivamente para cifrar (AES + HMAC) tu almacén local en <code>%LOCALAPPDATA%\Fonotinta</code> y registrar marcas de tiempo locales (<code>HKCU\Software\Fonotinta\State</code>) que sostienen la ventana offline de 48 horas e impiden copiar la licencia a terceros ordenadores o manipular el reloj del sistema.</li>
+          <li><strong>Descarga única de modelos locales:</strong> La primera vez que seleccionas un modo de transcripción («Rápido» o «Mayor precisión»), el software descarga localmente los archivos del modelo de voz en <code>%LOCALAPPDATA%\Fonotinta\models</code>, sin enviar ningún archivo tuyo ni metadatos de uso.</li>
         </ul>
       </section>
 
       <section class="space-y-2.5 text-sm sm:text-base text-navy/80 leading-relaxed">
         <h2 class="text-lg font-bold text-navy">3. Datos de Pago y Facturación</h2>
-        <p>Fonotinta no solicita ni almacena números de tarjeta, códigos CVV ni datos bancarios. Toda la operación de pago y emisión de recibos es gestionada directamente por <strong>Gumroad Inc.</strong> conforme a su propia política de privacidad y estándares de seguridad PCI-DSS.</p>
+        <p>Fonotinta nunca solicita, procesa ni almacena números de tarjeta, códigos CVV ni datos bancarios. Toda la operación de pago, evaluación de fraude de tarjetas, facturación y emisión de recibos es gestionada directamente por <strong>Gumroad Inc.</strong> como <em>Merchant of Record</em> conforme a su propia política de privacidad y estándares de seguridad PCI-DSS.</p>
       </section>
 
       <section class="space-y-2.5 text-sm sm:text-base text-navy/80 leading-relaxed">
-        <h2 class="text-lg font-bold text-navy">4. Cookies y Analítica en esta Web</h2>
-        <p>Este sitio web informativo no utiliza cookies de rastreo publicitario ni píxeles de seguimiento de terceros.</p>
+        <h2 class="text-lg font-bold text-navy">4. Cookies, Analítica y Política de Seguridad Web</h2>
+        <p>Este sitio web informativo no utiliza cookies de rastreo publicitario ni píxeles de analítica de terceros, y aplica una política estricta <em>Content Security Policy</em> (<code>connect-src 'none'</code>) que impide conexiones salientes de rastreo desde los scripts del sitio. Únicamente se solicita la fuente tipográfica Inter desde Google Fonts para su correcta visualización.</p>
       </section>
 
       <section class="space-y-2.5 text-sm sm:text-base text-navy/80 leading-relaxed">
-        <h2 class="text-lg font-bold text-navy">5. Derechos del Usuario (ARCO / RGPD)</h2>
-        <p>Puedes borrar el almacén local cifrado en cualquier momento desde la aplicación en el menú <em>Licencia y Cuenta → Desactivar este equipo</em>, y gestionar o eliminar tu suscripción directamente desde tu panel de usuario en Gumroad.</p>
+        <h2 class="text-lg font-bold text-navy">5. Derechos del Usuario (ARCO / RGPD) y Contacto</h2>
+        <p>Puedes borrar el almacén local cifrado en cualquier momento desde la propia aplicación en el menú <em>Licencia y Cuenta → Desactivar este equipo</em>, gestionar o cancelar tu suscripción en <a href="https://app.gumroad.com/library" target="_blank" rel="noopener noreferrer" class="text-brand underline">app.gumroad.com/library</a>, y dirigir cualquier solicitud sobre privacidad respondiendo directamente a tu correo de recibo oficial de compra en Gumroad.</p>
       </section>
     </article>
   </main>
