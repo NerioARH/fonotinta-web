@@ -38,7 +38,7 @@
       <div class="border-b border-slate-100 pb-6">
         <span class="text-xs font-semibold text-emerald">Privacidad por Diseño</span>
         <h1 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-navy">Política de Privacidad</h1>
-        <p class="mt-2 text-xs text-navy/50">Última actualización: noviembre de 2026</p>
+        <p class="mt-2 text-xs text-navy/50">Última actualización: diciembre de 2026</p>
       </div>
 
       <section class="space-y-2.5 text-sm sm:text-base text-navy/80 leading-relaxed">
@@ -47,7 +47,18 @@
       </section>
 
       <section class="space-y-2.5 text-sm sm:text-base text-navy/80 leading-relaxed">
-        <h2 class="text-lg font-bold text-navy">2. Datos Técnicos Tratados para Licencias y Modelos Locales</h2>
+        <h2 class="text-lg font-bold text-navy">2. Uso del Micrófono y Grabación de Audio del Equipo</h2>
+        <p>La función opcional <strong>«Grabador de clase»</strong> solicita acceso al micrófono de Windows (<code>microphone</code>) y, si el usuario lo elige, al audio reproducido en el sistema (WASAPI loopback) bajo estas garantías estrictas:</p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>Finalidad exclusiva:</strong> El micrófono se utiliza únicamente para capturar tu voz, preguntas o intervenciones junto con el sonido de clases, reuniones o presentaciones que tú mismo decidas grabar dentro de Fonotinta para su transcripción local.</li>
+          <li><strong>Activación manual y transparente:</strong> La aplicación jamás accede al micrófono al abrirse ni de forma oculta; la captura solo inicia cuando pulsas <em>Iniciar grabación</em> y muestra en todo momento un indicador visual activo (<code>GRABANDO</code>, cronómetro y nivel de entrada) hasta que pulsas <em>Pausar</em> o <em>Detener y encolar</em>.</li>
+          <li><strong>Almacenamiento 100 % local:</strong> El audio grabado se guarda únicamente como archivo <code>.wav</code> en la carpeta local de tu equipo (<code>Documentos\Fonotinta\Grabaciones</code> o, si no está disponible, <code>%LOCALAPPDATA%\Fonotinta\grabaciones</code>) sin enviarse a servidores externos.</li>
+          <li><strong>Control y revocación:</strong> Puedes borrar tus archivos grabados en cualquier momento y activar o revocar el permiso de micrófono desde <em>Configuración de Windows → Privacidad y seguridad → Micrófono</em>.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2.5 text-sm sm:text-base text-navy/80 leading-relaxed">
+        <h2 class="text-lg font-bold text-navy">3. Datos Técnicos Tratados para Licencias y Modelos Locales</h2>
         <p>Para validar suscripciones legítimas, descargar los pesos de IA locales y prevenir manipulaciones, la aplicación trata únicamente los datos mínimos necesarios:</p>
         <ul class="list-disc pl-5 space-y-1.5">
           <li><strong>Clave de licencia de Gumroad:</strong> Validada mediante conexión HTTPS cifrada contra el punto oficial <code>api.gumroad.com</code> para confirmar vigencia, reembolsos o límite de dispositivos.</li>
@@ -57,17 +68,17 @@
       </section>
 
       <section class="space-y-2.5 text-sm sm:text-base text-navy/80 leading-relaxed">
-        <h2 class="text-lg font-bold text-navy">3. Datos de Pago y Facturación</h2>
+        <h2 class="text-lg font-bold text-navy">4. Datos de Pago y Facturación</h2>
         <p>Fonotinta nunca solicita, procesa ni almacena números de tarjeta, códigos CVV ni datos bancarios. Toda la operación de pago, evaluación de fraude de tarjetas, facturación y emisión de recibos es gestionada directamente por <strong>Gumroad Inc.</strong> como <em>Merchant of Record</em> conforme a su propia política de privacidad y estándares de seguridad PCI-DSS.</p>
       </section>
 
       <section class="space-y-2.5 text-sm sm:text-base text-navy/80 leading-relaxed">
-        <h2 class="text-lg font-bold text-navy">4. Cookies, Analítica y Política de Seguridad Web</h2>
+        <h2 class="text-lg font-bold text-navy">5. Cookies, Analítica y Política de Seguridad Web</h2>
         <p>Este sitio web informativo no utiliza cookies de rastreo publicitario ni píxeles de analítica de terceros, y aplica una política estricta <em>Content Security Policy</em> (<code>connect-src 'none'</code>) que impide conexiones salientes de rastreo desde los scripts del sitio. Únicamente se solicita la fuente tipográfica Inter desde Google Fonts para su correcta visualización.</p>
       </section>
 
       <section class="space-y-2.5 text-sm sm:text-base text-navy/80 leading-relaxed">
-        <h2 class="text-lg font-bold text-navy">5. Derechos del Usuario (ARCO / RGPD) y Contacto</h2>
+        <h2 class="text-lg font-bold text-navy">6. Derechos del Usuario (ARCO / RGPD) y Contacto</h2>
         <p>Puedes borrar el almacén local cifrado en cualquier momento desde la propia aplicación en el menú <em>Licencia y Cuenta → Desactivar este equipo</em>, gestionar o cancelar tu suscripción en <a href="https://app.gumroad.com/library" target="_blank" rel="noopener noreferrer" class="text-brand underline">app.gumroad.com/library</a>, y dirigir cualquier solicitud sobre privacidad o soporte a <a href="mailto:support@fonotinta.com" class="text-brand underline font-medium">support@fonotinta.com</a> o respondiendo directamente a tu correo de recibo oficial de compra en Gumroad.</p>
       </section>
     </article>
